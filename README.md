@@ -2,6 +2,11 @@
 
 A full-stack MERN application to manage student team members.
 
+## Members
+RA2311056010323 Devanshu Tripathi
+RA2311056010324 Kamlesh Kumar
+RA2311056010316 Gourav Sharma
+
 ## Tech Stack
 - Frontend: React.js
 - Backend: Node.js, Express
