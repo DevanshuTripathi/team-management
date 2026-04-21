@@ -1,0 +1,48 @@
+const express = require('express');
+const router  = express.Router();
+const multer  = require('multer');
+const path    = require('path');
+const Member  = require('../models/Member');
+
+// Multer storage config
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, 'uploads/'),
+  filename:    (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname))
+});
+const upload = multer({ storage });
+
+// POST /api/members  – Add new member
+router.post('/', upload.single('image'), async (req, res) => {
+  try {
+    const { name, role, email, phone, bio } = req.body;
+    const image = req.file ? req.file.filename : '';
+    const member = new Member({ name, role, email, phone, bio, image });
+    await member.save();
+    res.status(201).json(member);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// GET /api/members  – Get all members
+router.get('/', async (req, res) => {
+  try {
+    const members = await Member.find().sort({ createdAt: -1 });
+    res.json(members);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/members/:id  – Get one member
+router.get('/:id', async (req, res) => {
+  try {
+    const member = await Member.findById(req.params.id);
+    if (!member) return res.status(404).json({ error: 'Member not found' });
+    res.json(member);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+module.exports = router;

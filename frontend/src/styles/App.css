@@ -1,0 +1,97 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f4f8;
+  color: #333;
+}
+
+.app-container { min-height: 100vh; }
+
+.app-header {
+  background: #2c3e50;
+  color: white;
+  padding: 18px 30px;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: none;
+  margin: 8px;
+  transition: 0.2s;
+}
+.btn-primary  { background: #3498db; color: white; }
+.btn-success  { background: #2ecc71; color: white; }
+.btn-secondary{ background: #95a5a6; color: white; }
+.btn:hover    { opacity: 0.85; }
+
+/* Pages */
+.page { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+.page h2 { margin-bottom: 24px; color: #2c3e50; }
+
+/* Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.card img {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 3px solid #3498db;
+}
+.card h3 { margin-bottom: 6px; }
+.card p  { color: #777; font-size: 0.9rem; margin-bottom: 12px; }
+
+/* Form */
+.form-group       { margin-bottom: 18px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; }
+.form-group input,
+.form-group textarea {
+  width: 100%; padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px; font-size: 1rem;
+}
+.form-box {
+  background: white; padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Detail Page */
+.detail-card {
+  background: white; border-radius: 10px;
+  padding: 30px; display: flex; gap: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.detail-card img {
+  width: 150px; height: 150px;
+  border-radius: 50%; object-fit: cover;
+  border: 4px solid #3498db;
+}
+.detail-info p { margin-bottom: 10px; font-size: 1rem; }
+.detail-info strong { color: #2c3e50; }
+
+/* Home */
+.home-hero {
+  text-align: center; padding: 60px 20px;
+}
+.home-hero h2 { font-size: 2rem; margin-bottom: 12px; color: #2c3e50; }
+.home-hero p  { font-size: 1.1rem; color: #666; margin-bottom: 30px; }
